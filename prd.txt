@@ -1,0 +1,583 @@
+1. Product Overview
+1.1 One-Line Summary
+
+Crevvy is a managed digital product monetization platform where creators apply, the platform builds products for them, and customers can purchase and instantly access those products.
+
+1.2 Core Philosophy
+
+Creators focus on audience
+
+Crevvy handles product creation & infrastructure
+
+Customers get instant access
+
+Secure digital delivery
+
+Clean, scalable architecture
+
+Dummy payments in MVP
+
+2. User Roles
+2.1 Admin
+
+Approves creators
+
+Creates products
+
+Manages users
+
+Views all orders
+
+Platform control
+
+2.2 Creator
+
+Applies for onboarding
+
+Has dashboard
+
+Requests products
+
+Sees sales & downloads product
+
+Cannot edit product directly
+
+2.3 Customer
+
+Browses creators
+
+Purchases products
+
+Has dashboard
+
+Downloads purchased products
+
+3. Technical Stack
+Backend
+
+Node.js / Next.js API
+
+Role-based access control
+
+Database
+
+MongoDB Atlas
+
+Storage
+
+AWS S3 (private bucket)
+
+Product files
+
+Creator avatars
+
+Thumbnails
+
+Email
+
+AWS SES (recommended)
+
+Payment
+
+Demo payment system (MVP)
+
+Razorpay integration later
+
+Authentication
+
+JWT
+
+HTTP-only cookies
+
+Role-based middleware
+
+4. Core Features
+4.1 Creator Onboarding Flow
+Step 1: Creator Signup
+
+Route: /signup/creator
+
+Fields:
+
+Name
+
+Email
+
+Password
+
+Instagram username
+
+Niche
+
+Status: pending
+
+Step 2: Admin Review
+
+Admin views:
+/dashboard/admin/creator-requests
+
+Admin can:
+
+Approve
+
+Reject
+
+Step 3: Approval
+
+If approved:
+
+Creator role activated
+
+Dashboard access granted
+
+4.2 Creator Dashboard
+
+Route: /dashboard/creator
+
+Sections
+Overview
+
+Total products
+
+Total sales
+
+Revenue (demo)
+
+Active requests
+
+My Products
+
+List of products
+
+Sales count
+
+Download original product file
+
+Product Requests
+
+Submit new request
+
+Topic
+
+Target audience
+
+Format
+
+Notes
+
+View status:
+
+Open
+
+In progress
+
+Completed
+
+Orders
+
+View buyers
+
+Product sold
+
+Date
+
+Settings
+
+Update bio
+
+Update avatar
+
+Change password
+
+4.3 Admin Dashboard
+
+Route: /dashboard/admin
+
+Overview
+
+Total users
+
+Total creators
+
+Total products
+
+Total orders
+
+Revenue
+
+Creator Requests
+
+Approve / reject creators
+
+Creators Management
+
+View creators
+
+Status
+
+Total products
+
+Total sales
+
+Products Management
+
+Create product
+
+Upload file to S3
+
+Assign to creator
+
+Set price
+
+Edit / Delete
+
+Orders
+
+View all orders
+
+Status
+
+Payment mode
+
+Customer
+
+Users
+
+View all users
+
+Role
+
+Status
+
+4.4 Public Marketplace
+Landing Page /
+
+Sections:
+
+Hero (Purple)
+
+How it works
+
+For creators
+
+For buyers
+
+CTA
+
+Footer
+
+Creators Listing /creators
+
+Displays:
+
+Avatar
+
+Name
+
+Username
+
+Niche
+
+Total products
+
+Total sales
+
+Creator Public Page /creators/:username
+
+Top banner (purple):
+
+Avatar
+
+Name
+
+Bio
+
+Below:
+List of product cards:
+
+Title
+
+Description
+
+Price
+
+Sales count
+
+Buy button
+
+4.5 Customer Flow
+Signup /signup
+
+Name
+
+Email
+
+Password
+
+Login /login
+Purchase Flow
+
+Customer clicks Buy
+
+Must be logged in
+
+Demo payment
+
+Order created (status: success)
+
+Product unlocked
+
+Customer Dashboard /dashboard/customer
+Overview
+
+Total purchases
+
+Recent purchases
+
+Purchases
+
+Product list
+
+Download button
+
+Settings
+
+Edit profile
+
+Change password
+
+5. Payment System (MVP)
+Demo Payment
+
+Endpoint:
+POST /api/orders/demo
+
+Logic:
+
+Validate product
+
+Create order
+
+status = success
+
+payment_mode = demo
+
+Future Razorpay Upgrade
+
+Replace demo endpoint with:
+
+Razorpay order creation
+
+Webhook verification
+
+Mark order success on webhook
+
+Frontend remains unchanged.
+
+6. File Storage Architecture
+Upload Flow
+
+Admin uploads file
+
+Backend uploads to AWS S3
+
+Store S3 key in MongoDB
+
+Download Flow
+
+Customer requests download
+
+Backend verifies:
+
+Logged in
+
+Order exists
+
+Payment success
+
+Generate S3 signed URL
+
+Redirect
+
+Bucket is PRIVATE.
+
+7. Database Models
+User
+
+id
+
+name
+
+email
+
+password_hash
+
+role
+
+status (for creators)
+
+createdAt
+
+CreatorProfile
+
+id
+
+user_id
+
+instagram_username
+
+bio
+
+avatar_key
+
+createdAt
+
+Product
+
+id
+
+creator_id
+
+title
+
+description
+
+price
+
+file_key
+
+thumbnail_key
+
+isActive
+
+createdAt
+
+Order
+
+id
+
+product_id
+
+customer_id
+
+status
+
+payment_mode
+
+payment_reference
+
+createdAt
+
+ProductRequest
+
+id
+
+creator_id
+
+topic
+
+target_audience
+
+format
+
+notes
+
+status
+
+createdAt
+
+8. Security Requirements
+
+Passwords hashed with bcrypt
+
+JWT stored in HTTP-only cookies
+
+Role-based route protection
+
+S3 bucket private
+
+Signed URLs for downloads
+
+Input validation
+
+No raw file URLs exposed
+
+9. Non-Goals (MVP)
+
+Creator editing products
+
+Real payouts
+
+Subscription products
+
+Reviews & ratings
+
+Analytics graphs
+
+Multi-admin support
+
+Mobile app
+
+10. UX & Branding Rules
+
+Purple hero sections (#4d00b2)
+
+Accent (#8c52ff)
+
+Sergio Trendy for brand headings
+
+Inter for UI
+
+Dashboards mostly white
+
+Purple accents only
+
+Minimal decorative elements
+
+11. Success Criteria (MVP)
+
+Creators can apply
+
+Admin can approve
+
+Admin can create multiple products per creator
+
+Customers can signup/login
+
+Demo payments unlock products
+
+Secure S3 downloads work
+
+Dashboards functional for all roles
+
+12. Development Phases
+
+Phase 1:
+
+Auth + Roles
+
+Creator approval flow
+
+Phase 2:
+
+Product creation + S3 upload
+
+Phase 3:
+
+Public marketplace
+
+Phase 4:
+
+Demo payment + order system
+
+Phase 5:
+
+Secure downloads
+
+Phase 6:
+
+Dashboard refinements
+
+Final Product Positioning
+
+Crevvy is the managed monetization infrastructure for creators — combining onboarding, product creation, marketplace distribution, and secure digital delivery in one controlled ecosystem.

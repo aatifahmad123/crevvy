@@ -1,0 +1,280 @@
+.
+
+🧠 1️⃣ Backend Architecture Overview
+
+Recommended structure (clean & scalable):
+
+/src
+  /config
+  /controllers
+  /services
+  /models
+  /routes
+  /middlewares
+  /utils
+  server.ts
+
+Why this matters:
+
+Controllers → handle requests
+
+Services → business logic
+
+Models → MongoDB schemas
+
+Routes → endpoints
+
+Middlewares → auth, roles
+
+Utils → S3, JWT, email helpers
+
+Keep it clean from Day 1.
+
+🗃 2️⃣ Database Design (MongoDB Schemas)
+
+This is your core foundation.
+
+User Model
+User {
+  _id
+  name: String
+  email: String (unique)
+  password_hash: String
+  role: "admin" | "creator" | "customer"
+  status: "pending" | "approved" | "rejected" // for creators
+  createdAt
+}
+Creator Profile Model
+
+Separate from User (important).
+
+CreatorProfile {
+  _id
+  user_id: ObjectId
+  instagram_username: String (unique)
+  bio: String
+  avatar_key: String (S3 key)
+  createdAt
+}
+
+Why separate?
+
+Clean separation
+
+Easier scaling later
+
+Creator-only fields isolated
+
+Product Model
+Product {
+  _id
+  creator_id: ObjectId
+  title: String
+  description: String
+  price: Number
+  file_key: String  // S3 key
+  thumbnail_key: String
+  isActive: Boolean
+  createdAt
+}
+
+Multiple products per creator ✅
+
+Order Model
+Order {
+  _id
+  product_id: ObjectId
+  customer_id: ObjectId
+  status: "success" | "failed"
+  payment_mode: "demo" | "razorpay"
+  payment_reference: String
+  createdAt
+}
+Product Request Model (Important for your workflow)
+ProductRequest {
+  _id
+  creator_id: ObjectId
+  topic: String
+  target_audience: String
+  format: String
+  status: "open" | "in_progress" | "completed"
+  createdAt
+}
+
+This powers the creator → admin workflow.
+
+🔐 3️⃣ Authentication System
+
+Use:
+
+JWT (access token)
+
+HTTP-only cookies
+
+Flow:
+
+User logs in
+
+Backend verifies password (bcrypt)
+
+Generate JWT
+
+Send as HTTP-only cookie
+
+Middleware checks:
+
+Token validity
+
+Role-based access
+
+Auth Middleware Example
+authMiddleware
+  → verify JWT
+  → attach user to request
+
+roleMiddleware("admin")
+  → allow only admins
+🌐 4️⃣ API Route Design
+
+Now the important part.
+
+AUTH ROUTES
+POST   /api/auth/signup
+POST   /api/auth/login
+POST   /api/auth/logout
+GET    /api/auth/me
+CREATOR ROUTES
+POST   /api/creator/request-product
+GET    /api/creator/products
+GET    /api/creator/orders
+CUSTOMER ROUTES
+GET    /api/customer/orders
+GET    /api/customer/download/:productId
+ADMIN ROUTES
+GET    /api/admin/creator-requests
+PATCH  /api/admin/creator-approve/:id
+POST   /api/admin/products
+DELETE /api/admin/products/:id
+GET    /api/admin/orders
+PUBLIC ROUTES
+GET    /api/creators
+GET    /api/creators/:username
+GET    /api/products/:id
+
+Public routes never expose sensitive info.
+
+📦 5️⃣ S3 Upload Architecture
+
+Never upload directly to S3 from frontend.
+
+Correct flow:
+
+Frontend → backend
+
+Backend validates role
+
+Backend uploads to S3
+
+Store key in DB
+
+Download Flow (Secure)
+
+Customer hits:
+
+GET /api/customer/download/:productId
+
+Backend checks:
+
+Logged in?
+
+Purchased?
+
+Order success?
+
+Generate S3 signed URL
+
+Return URL
+
+Frontend redirects
+
+Never expose file_key publicly.
+
+💳 6️⃣ Dummy Payment System (MVP)
+
+Endpoint:
+
+POST /api/orders/demo
+
+Logic:
+
+Validate product exists
+
+Create order with:
+status: "success"
+payment_mode: "demo"
+
+Return order success
+
+Later:
+Replace this with Razorpay logic.
+
+Everything else remains same.
+
+🧠 7️⃣ Business Logic Layer (Very Important)
+
+Keep payment logic inside:
+
+services/orderService.js
+
+Not inside controller.
+
+So later:
+Switch from demo → Razorpay
+Without touching frontend.
+
+🧱 8️⃣ Role-Based Access Strategy
+Route	Role
+Admin routes	admin
+Creator dashboard	creator
+Customer dashboard	customer
+Public pages	none
+
+This prevents chaos later.
+
+🔄 9️⃣ Development Order (Backend First)
+
+User auth
+
+Role middleware
+
+Creator approval flow
+
+Product creation
+
+Public product fetching
+
+Demo order creation
+
+Secure download
+
+Creator dashboard queries
+
+Customer dashboard queries
+
+Follow this exact order.
+
+🚀 10️⃣ Scalability Ready Decisions
+
+Even in MVP:
+
+Keep services layer
+
+Separate profile model
+
+Store S3 key, not URL
+
+Use signed URLs
+
+Use role-based middleware
+
+You’re building something that can scale.

@@ -1,0 +1,168 @@
+Final Brand System for Website
+1️⃣ Color System
+Primary Background
+#4d00b2
+
+Use for:
+
+Hero sections
+
+Full-page intro
+
+Footer
+
+Big CTA sections
+
+Accent Outline / Decorative Elements
+#8c52ff
+
+Use for:
+
+Background flower outlines
+
+Card borders (subtle)
+
+Hover states
+
+Highlights
+
+Supporting Neutrals (You Need These)
+
+You must introduce:
+
+Pure white: #ffffff
+
+Light lavender (very subtle bg): #f5f0ff
+
+Dark text: #111111
+
+Otherwise the product will feel too heavy.
+
+🏗 Website Visual Structure
+
+Now I’ll define how the entire product should look visually.
+
+🏠 Landing Page Design System
+Hero Section (Full Purple)
+
+Background:
+
+#4d00b2
+
+Content:
+
+Top:
+CREVVY (Sergio Trendy)
+
+Below:
+"Monetize your audience without building products."
+
+Font:
+
+Heading → Sergio Trendy
+
+Subtext → Inter
+
+Button:
+White background
+Purple text
+
+Section 2 – What We Do
+
+Background:
+White
+
+Cards:
+Soft lavender background
+
+Accent borders:
+#8c52ff (1px subtle)
+
+🌸 How to Use the Flower Outline Shape
+
+You should NOT spam it everywhere.
+
+Use it only:
+
+As a background decorative element in hero
+
+Behind CTA sections
+
+As very faint watermark in corners
+
+Opacity:
+Very low (5–8%)
+
+This keeps it premium.
+
+🛍 Creator Pages Design
+
+This is important.
+
+Do NOT use full purple background on product pages.
+
+Instead:
+
+Creator Header
+
+Purple section top banner
+Then white background for product cards
+
+This creates balance.
+
+🧑‍💻 Dashboards (Critical Design Decision)
+
+Do NOT use full purple dashboards.
+
+Dashboard must be:
+
+White background
+
+Purple highlights
+
+Purple sidebar (optional)
+
+Why?
+
+Because:
+Full purple dashboards = tiring UX.
+
+Professional SaaS dashboards are neutral.
+
+🔲 Component System
+Buttons
+
+Primary:
+Purple background
+White text
+
+Secondary:
+White background
+Purple border
+Purple text
+
+Cards
+
+White background
+Soft shadow
+Rounded corners (medium)
+
+Inputs
+
+White
+Subtle border:
+rgba(0,0,0,0.1)
+
+On focus:
+Border becomes #8c52ff
+
+🧩 Full Visual Identity Summary
+Area	Background
+Hero	#4d00b2
+Product Pages	White
+Dashboards	White
+CTA Sections	#4d00b2
+Footer	#4d00b2
+
+Accent:
+#8c52ff

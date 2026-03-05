@@ -1,0 +1,447 @@
+GLOBAL STRUCTURE
+Public Pages
+
+/
+
+/creators
+
+/creators/:username
+
+/login
+
+/signup
+
+/signup/creator
+
+Creator Pages
+
+/dashboard/creator
+
+/dashboard/creator/products
+
+/dashboard/creator/requests
+
+/dashboard/creator/orders
+
+/dashboard/creator/settings
+
+Customer Pages
+
+/dashboard/customer
+
+/dashboard/customer/purchases
+
+/dashboard/customer/settings
+
+Admin Pages
+
+/dashboard/admin
+
+/dashboard/admin/creator-requests
+
+/dashboard/admin/creators
+
+/dashboard/admin/products
+
+/dashboard/admin/orders
+
+/dashboard/admin/users
+
+🏠 1️⃣ Landing Page (/)
+Purpose
+
+Brand introduction
+
+Creator acquisition
+
+Trust building
+
+Sections
+1. Hero (Purple Background)
+
+Logo (Sergio Trendy)
+
+Headline
+
+Subheadline (Inter)
+
+CTA buttons:
+
+"Join as Creator"
+
+"Explore Creators"
+
+2. How It Works (3-step)
+
+Sign up
+
+We build product
+
+You earn
+
+3. For Creators Section
+
+Benefits list
+
+Call to action
+
+4. For Buyers Section
+
+Instant access
+
+Secure payments
+
+Trusted creators
+
+5. Footer (Purple)
+
+Links
+
+Social
+
+Contact
+
+👤 2️⃣ Creators Listing (/creators)
+Purpose
+
+Marketplace-style overview.
+
+Page Structure
+Header
+
+Title: "Explore Creators"
+
+Creator Grid
+
+Each Card:
+
+Avatar
+
+Name
+
+@username
+
+Niche
+
+Total products
+
+Total sales
+
+Click → /creators/:username
+
+🧑‍🎨 3️⃣ Creator Public Page (/creators/:username)
+Top Banner (Purple strip)
+
+Avatar
+
+Name
+
+Bio
+
+Product List
+
+Each product card:
+
+Title
+
+Short description
+
+Price
+
+Sales count
+
+CTA: Buy
+
+Click Buy → Login if needed → Checkout
+
+🔐 4️⃣ Authentication Pages
+/login
+
+Email
+
+Password
+
+Button
+
+Link to signup
+
+/signup
+
+Customer signup:
+
+Name
+
+Email
+
+Password
+
+/signup/creator
+
+Creator signup:
+
+Name
+
+Email
+
+Password
+
+Instagram username
+
+Niche
+
+Status after signup:
+
+"Application under review"
+
+🧑‍💻 5️⃣ Creator Dashboard
+
+Sidebar layout.
+
+/dashboard/creator
+
+Overview page:
+
+Cards:
+
+Total products
+
+Total sales
+
+Revenue (demo)
+
+Pending requests
+
+/dashboard/creator/products
+
+Table:
+
+Product title
+
+Sales count
+
+Status
+
+Download original file
+
+/dashboard/creator/requests
+
+List of product requests made by creator.
+
+Button:
+
+Request new product
+
+Form modal:
+
+Topic
+
+Audience
+
+Format
+
+Notes
+
+/dashboard/creator/orders
+
+Table:
+
+Product
+
+Buyer email
+
+Date
+
+Status
+
+/dashboard/creator/settings
+
+Update bio
+
+Update avatar
+
+Change password
+
+🛍 6️⃣ Customer Dashboard
+
+Sidebar layout.
+
+/dashboard/customer
+
+Overview:
+
+Total purchases
+
+Recent purchases
+
+/dashboard/customer/purchases
+
+Grid or table:
+
+Product title
+
+Creator
+
+Date
+
+Download button
+
+Download triggers signed URL fetch.
+
+/dashboard/customer/settings
+
+Profile edit
+
+Change password
+
+👑 7️⃣ Admin Dashboard
+
+Sidebar layout.
+
+/dashboard/admin
+
+Metrics:
+
+Total users
+
+Total creators
+
+Total products
+
+Total orders
+
+Revenue
+
+/dashboard/admin/creator-requests
+
+List:
+
+Creator name
+
+Instagram
+
+Status
+
+Approve / Reject
+
+/dashboard/admin/creators
+
+Table:
+
+Name
+
+Status
+
+Total products
+
+Total sales
+
+Actions
+
+/dashboard/admin/products
+
+Table:
+
+Product
+
+Creator
+
+Price
+
+Sales
+
+Edit/Delete
+
+Add Product button
+
+/dashboard/admin/orders
+
+Table:
+
+Order ID
+
+Product
+
+Buyer
+
+Payment mode
+
+Status
+
+/dashboard/admin/users
+
+Table:
+
+Name
+
+Role
+
+Status
+
+Created at
+
+💳 8️⃣ Checkout Flow Page
+
+Triggered from product.
+
+Layout:
+Left:
+
+Product details
+
+Right:
+
+Payment section
+
+Demo payment button
+
+On success:
+Redirect to /dashboard/customer/purchases
+
+📦 9️⃣ Unlock Experience
+
+Since users now log in:
+
+Instead of standalone unlock page:
+
+After purchase:
+
+Redirect to dashboard
+
+Show toast:
+"Product unlocked successfully"
+
+User accesses via Purchases page.
+
+🧱 Shared Layout Components
+
+You should define these globally:
+
+Navbar (public)
+
+Sidebar (dashboard)
+
+Card
+
+Button (primary / secondary)
+
+Input
+
+Modal
+
+Toast
+
+Table component
+
+🎨 Visual Consistency Rule
+
+Public pages:
+
+Purple heavy
+
+Dashboards:
+
+Mostly white
+
+Purple accents
+
+Never mix them too much.
